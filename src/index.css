@@ -1,0 +1,379 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-script: 'Dancing Script', cursive;
+  --font-sans: 'Quicksand', ui-rounded, system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Dancing Script', cursive;
+}
+
+:root {
+  --paper: #fbf3ea;
+  --card: #fdf1e6;
+  --ink: #5b4a4a;
+  --ink-strong: #3f2f33;
+  --pink: #efa7c4;
+  --pink-deep: #d987ae;
+  --peach: #f6c6ae;
+  --lavender: #cdb8ee;
+  --lavender-deep: #b39be3;
+  --rose-tape: #f5c2d2;
+
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* ── layout ─────────────────────────────────────────────── */
+.stage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(56px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.screen {
+  display: grid;
+  place-items: center;
+  will-change: transform, opacity, filter;
+}
+
+/* ── card ───────────────────────────────────────────────── */
+.paper-card {
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    var(--card);
+  box-shadow:
+    0 20px 40px -12px rgba(217, 135, 174, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.washi {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 6px, transparent 6px 12px),
+    var(--rose-tape);
+  opacity: 0.85;
+  box-shadow: 0 1px 2px rgba(180, 110, 140, 0.15);
+  clip-path: polygon(
+    0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%,
+    100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%
+  );
+}
+
+.panel {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  height: 150px;
+  box-shadow: inset 0 -10px 20px rgba(255, 255, 255, 0.25);
+}
+.panel-pink {
+  background: linear-gradient(180deg, #f7c9dc, #efd6f2);
+}
+.panel-lavender {
+  background: linear-gradient(180deg, #d9c8f5, #bba5ec);
+}
+
+/* ── type ───────────────────────────────────────────────── */
+.title {
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: clamp(26px, 7.6vw, 32px);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+.subtitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.85;
+  margin: 2px 0 0;
+}
+.body-text {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0;
+}
+.letter-text {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #4a3a3a;
+  text-align: left;
+}
+
+.link-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--pink-deep);
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.link-btn:hover {
+  color: var(--ink-strong);
+}
+
+/* ── pills / buttons ────────────────────────────────────── */
+.heart-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: 999px;
+  touch-action: manipulation;
+}
+.heart-btn:disabled {
+  cursor: default;
+}
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  white-space: nowrap;
+  box-shadow:
+    0 6px 14px -6px rgba(217, 135, 174, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: box-shadow 0.2s;
+}
+.heart-btn:hover .pill {
+  box-shadow:
+    0 10px 20px -6px rgba(217, 135, 174, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.pill-pink {
+  background: linear-gradient(180deg, var(--pink), var(--pink-deep));
+}
+.pill-lavender {
+  background: linear-gradient(180deg, #ddd0f5, var(--lavender));
+  box-shadow:
+    0 6px 14px -6px rgba(179, 155, 227, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.pill-peach {
+  background: linear-gradient(180deg, #f9d6c4, var(--peach));
+  box-shadow:
+    0 6px 14px -6px rgba(240, 170, 140, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.pill-sm {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+.pill-md {
+  padding: 10px 22px;
+  font-size: 14.5px;
+}
+.pill-lg {
+  padding: 11px 26px;
+  font-size: 16px;
+}
+
+.forgive-glow {
+  background: radial-gradient(closest-side, rgba(239, 140, 185, 0.75), transparent);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* note flip cards */
+.note-flip {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.note-inner {
+  transform-style: preserve-3d;
+}
+.note-face {
+  grid-area: 1 / 1;
+  min-height: 46px;
+  padding: 8px 16px;
+  white-space: normal;
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.note-back {
+  transform: rotateX(180deg);
+}
+
+/* ── focus ──────────────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--lavender-deep);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+button:focus-visible .pill {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--lavender-deep);
+}
+
+/* ── sound toggle ───────────────────────────────────────── */
+.sound-toggle {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px -4px rgba(217, 135, 174, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+}
+
+/* ── typewriter caret ───────────────────────────────────── */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--pink-deep);
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+.caret-done {
+  animation-duration: 1.4s;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── floating hearts ────────────────────────────────────── */
+.heart-rise,
+.heart-burst {
+  position: absolute;
+  display: block;
+  will-change: transform, opacity;
+}
+.heart-rise {
+  bottom: -30px;
+  opacity: 0;
+  animation: heart-rise linear forwards;
+}
+.heart-rise .heart-sway {
+  display: block;
+  animation: heart-sway 2.6s ease-in-out infinite alternate;
+}
+.heart-burst {
+  animation: heart-burst cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+@keyframes heart-rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--r)) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--o);
+  }
+  80% {
+    opacity: var(--o);
+  }
+  100% {
+    transform: translate3d(0, -105dvh, 0) rotate(calc(var(--r) * -1)) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes heart-sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1));
+  }
+  to {
+    transform: translateX(var(--sway));
+  }
+}
+@keyframes heart-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ── heart cursor (desktop) ─────────────────────────────── */
+.heart-cursor,
+.heart-cursor * {
+  cursor: none !important;
+}
+.heart-cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.2s;
+  filter: drop-shadow(0 2px 3px rgba(200, 90, 140, 0.35));
+}
+.cursor-trail {
+  position: fixed;
+  width: 9px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 99;
+  animation: cursor-trail 0.7s ease-out forwards;
+}
+@keyframes cursor-trail {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.3);
+  }
+}
+
+/* ── reduced motion ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .heart-rise .heart-sway {
+    animation: none;
+  }
+  .caret {
+    animation: none;
+  }
+  .heart-burst {
+    animation-duration: 0.5s !important;
+  }
+}
